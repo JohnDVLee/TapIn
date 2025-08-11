@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Login & Registration</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+        width: 350px;
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    button:hover {
+        background: #5563c1;
+    }
+    .switch {
+        text-align: center;
+        margin-top: 1rem;
+        font-size: 14px;
+    }
+    .switch a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .error {
+        color: red;
+        font-size: 13px;
+        margin-bottom: 10px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="form-container">
+    <h2 id="form-title">Register</h2>
+    <form action="register.php" method="POST" id="register-form">
+        <input type="text" name="first_name" placeholder="First Name" required>
+        <input type="text" name="middle_name" placeholder="Middle Name (Optional)">
+        <input type="text" name="last_name" placeholder="Last Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" id="password" placeholder="Password" required>
+        <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password" required>
+        <div class="error" id="password-error">Passwords do not match!</div>
+        <button type="submit">Register</button>
+    </form>
+
+    <form action="login.php" method="POST" id="login-form" style="display:none;">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="switch">
+        <span id="switch-text">Already have an account? <a href="#" id="switch-link">Login</a></span>
+    </div>
+</div>
+
+<script>
+    const registerForm = document.getElementById('register-form');
+    const loginForm = document.getElementById('login-form');
+    const switchLink = document.getElementById('switch-link');
+    const switchText = document.getElementById('switch-text');
+    const formTitle = document.getElementById('form-title');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirm_password');
+    const passwordError = document.getElementById('password-error');
+
+    switchLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (registerForm.style.display === 'none') {
+            registerForm.style.display = 'block';
+            loginForm.style.display = 'none';
+            formTitle.textContent = 'Register';
+            switchText.innerHTML = 'Already have an account? <a href="#" id="switch-link">Login</a>';
+        } else {
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+            formTitle.textContent = 'Login';
+            switchText.innerHTML = 'Don\'t have an account? <a href="#" id="switch-link">Register</a>';
+        }
+    });
+
+    registerForm.addEventListener('submit', function(e) {
+        if (password.value !== confirmPassword.value) {
+            e.preventDefault();
+            passwordError.style.display = 'block';
+        } else {
+            passwordError.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
+
+
